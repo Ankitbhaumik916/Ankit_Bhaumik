@@ -1,0 +1,388 @@
+/* ============================================================
+   BASE — reset, page surface, typography, and the shared
+   primitives every section is built from.
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchors land below the fixed nav rather than under it. */
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100%;
+  background: var(--ink-100);
+  color: var(--text-100);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root,
+.page {
+  min-height: 100%;
+  isolation: isolate;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink-000);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Thin dark scrollbar so the chrome matches the page. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-400) var(--ink-100);
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: var(--ink-100);
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--ink-400);
+  border-radius: 99px;
+  border: 3px solid var(--ink-100);
+}
+
+/* ------------------------------------------------------------
+   Layout shell — one container width for the entire page.
+   ------------------------------------------------------------ */
+
+.section {
+  position: relative;
+  padding: var(--stack) var(--gut);
+  scroll-margin-top: var(--nav-h);
+}
+
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+}
+
+@media (min-width: 1180px) {
+  .section {
+    padding-left: calc(var(--gut) + var(--rail));
+  }
+}
+
+/* ------------------------------------------------------------
+   Reveal — the single entrance animation, applied by useReveal.
+   ------------------------------------------------------------ */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 900ms var(--ease-out),
+    transform 900ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ------------------------------------------------------------
+   Kicker + section heading
+   ------------------------------------------------------------ */
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.kicker-index {
+  padding: 0.28rem 0.45rem;
+  background: var(--accent-wash);
+  border: 1px solid var(--accent-hair);
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.kicker-slash {
+  opacity: 0.45;
+}
+
+.kicker-label {
+  color: var(--text-200);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.75rem, 4vw, 4rem);
+  margin-bottom: clamp(3rem, 6vh, 5rem);
+  padding-bottom: clamp(1.5rem, 3vh, 2.5rem);
+  border-bottom: 1px solid var(--line-100);
+}
+
+.section-title {
+  margin-top: 1.1rem;
+  font-size: var(--t-h2);
+}
+
+.section-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.section-lede {
+  max-width: 46ch;
+  color: var(--text-200);
+  font-size: var(--t-body-lg);
+  line-height: 1.65;
+}
+
+.sub-head {
+  margin-bottom: 1.15rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-300);
+}
+
+@media (max-width: 860px) {
+  .section-head {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   Tag row
+   ------------------------------------------------------------ */
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag-row li {
+  padding: 0.32rem 0.6rem;
+  border: 1px solid var(--line-100);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--text-300);
+  white-space: nowrap;
+}
+
+.tag-row-light li {
+  border-color: var(--line-dark);
+  background: rgba(12, 14, 13, 0.04);
+  color: var(--ink-text-200);
+}
+
+/* ------------------------------------------------------------
+   Meter
+   ------------------------------------------------------------ */
+
+.meter {
+  height: 3px;
+  margin: 0.6rem 0 0.5rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.meter-fill {
+  display: block;
+  width: var(--fill);
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent-warm), var(--accent));
+  box-shadow: 0 0 12px var(--accent-glow);
+  transform-origin: left center;
+  animation: meter-in 1100ms var(--ease-out) both;
+}
+
+@keyframes meter-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ------------------------------------------------------------
+   Chamfered CTA — carried over from the original Terranova panel
+   and promoted to the page-wide button.
+   ------------------------------------------------------------ */
+
+.chamfer {
+  --chamfer-cut: 13px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+  min-height: 48px;
+  padding: 0 1.15rem;
+  clip-path: polygon(
+    var(--chamfer-cut) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-cut)),
+    calc(100% - var(--chamfer-cut)) 100%,
+    0 100%,
+    0 var(--chamfer-cut)
+  );
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background var(--dur-med) var(--ease-out),
+    color var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out);
+}
+
+.chamfer-accent {
+  background: var(--accent);
+  color: var(--ink-000);
+}
+.chamfer-accent:hover {
+  background: #d9ff7d;
+  box-shadow: 0 0 28px var(--accent-glow);
+}
+
+.chamfer-ghost {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-100);
+  box-shadow: inset 0 0 0 1px var(--line-200);
+}
+.chamfer-ghost:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #fff;
+}
+
+.chamfer-dark {
+  background: var(--ink-000);
+  color: var(--text-100);
+}
+.chamfer-dark:hover {
+  background: var(--ink-300);
+}
+
+.chamfer-arrow {
+  transition: transform var(--dur-med) var(--ease-out);
+}
+.chamfer:hover .chamfer-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Restore a visible focus ring: clip-path crops the default outline. */
+.chamfer:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 2px var(--ink-000),
+    inset 0 0 0 4px var(--accent);
+}
+.chamfer-accent:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--ink-000);
+}
+
+/* ------------------------------------------------------------
+   Motion opt-out
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

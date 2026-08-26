@@ -1,0 +1,91 @@
+/* ============================================================
+   DESIGN TOKENS — single source of truth for the whole site.
+   Every section reads from here; nothing hardcodes a colour.
+   ============================================================ */
+
+:root {
+  /* --- Surface scale (dark spine) --- */
+  --ink-000: #05060A;   /* deepest — seams, footer well */
+  --ink-100: #07090D;   /* page base */
+  --ink-200: #0B0E14;   /* raised panel */
+  --ink-300: #11151E;   /* card */
+  --ink-400: #191E2A;   /* hover / border-heavy */
+
+  /* --- Surface scale (light interlude) --- */
+  --paper-100: #F1F1EA;
+  --paper-200: #E5E6DD;
+  --paper-300: #D6D8CC;
+
+  /* --- Signal --- */
+  --accent:        #C8FF52;
+  --accent-warm:   #A8E03A;
+  --accent-glow:   rgba(200, 255, 82, 0.45);
+  --accent-wash:   rgba(200, 255, 82, 0.10);
+  --accent-hair:   rgba(200, 255, 82, 0.28);
+  /* Lime is unreadable as text on the paper surface; the light section
+     uses this darkened version for anything type-sized. */
+  --accent-ink:    #445C12;
+  --accent-ink-wash: rgba(68, 92, 18, 0.09);
+  --accent-ink-hair: rgba(68, 92, 18, 0.26);
+
+  /* --- Type on dark --- */
+  --text-100: #F5F6F1;                    /* primary */
+  --text-200: rgba(245, 246, 241, 0.72);  /* secondary */
+  --text-300: rgba(245, 246, 241, 0.62);  /* tertiary  — ~7:1 on ink */
+  --text-400: rgba(245, 246, 241, 0.48);  /* faint     — ~4.6:1 on ink */
+
+  /* --- Type on light --- */
+  --ink-text-100: #0C0E0D;
+  --ink-text-200: rgba(12, 14, 13, 0.66);
+  --ink-text-300: rgba(12, 14, 13, 0.42);
+
+  /* --- Lines --- */
+  --line-100: rgba(255, 255, 255, 0.09);
+  --line-200: rgba(255, 255, 255, 0.16);
+  --line-dark: rgba(12, 14, 13, 0.14);
+
+  /* --- Families --- */
+  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body:    'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --font-serif:   'Instrument Serif', Georgia, serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  /* --- Fluid type ramp --- */
+  --t-display: clamp(2.4rem, 6.6vw, 5.6rem);
+  --t-h1:      clamp(2.6rem, 6.4vw, 5.6rem);
+  --t-h2:      clamp(2.1rem, 4.4vw, 3.9rem);
+  --t-h3:      clamp(1.35rem, 2.1vw, 1.9rem);
+  --t-body-lg: clamp(1rem, 1.15vw, 1.18rem);
+  --t-body:    clamp(0.94rem, 0.95vw, 1.02rem);
+  --t-small:   0.82rem;
+  --t-label:   0.68rem;
+
+  /* --- Rhythm --- */
+  --gut:       clamp(1.25rem, 5vw, 5.5rem);   /* page side gutter */
+  --stack:     clamp(5.5rem, 11vh, 9.5rem);   /* section vertical pad */
+  --rail:      112px;                         /* left index rail gutter (desktop) */
+  --nav-h:     72px;
+  --shell:     1440px;                        /* max content width, everywhere */
+
+  /* --- Motion --- */
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io:   cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:  180ms;
+  --dur-med:   340ms;
+  --dur-slow:  900ms;
+
+  /* --- Depth --- */
+  --z-base: 1;
+  --z-seam: 5;
+  --z-rail: 20;
+  --z-menu: 50;
+  --z-nav:  60;   /* above the drawer, so its close button stays live */
+
+  /* Colour grade applied to background video. The research paper card
+     is deliberately exempt and keeps its native look. */
+  --video-grade: brightness(1.16) saturate(1.38) contrast(1.03);
+
+  --radius-sm: 8px;
+  --radius:    14px;
+  --radius-lg: 22px;
+}

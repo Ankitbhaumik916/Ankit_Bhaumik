@@ -1,0 +1,529 @@
+/* ============================================================
+   CHROME — the persistent frame: nav, index rail, drawer, seams.
+   These are the elements that survive across sections and give
+   the page its continuity.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Nav
+   ------------------------------------------------------------ */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-nav);
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-inline: clamp(1rem, 4vw, 2.4rem);
+  transition:
+    background var(--dur-med) var(--ease-out),
+    border-color var(--dur-med) var(--ease-out),
+    backdrop-filter var(--dur-med) var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+
+.nav-solid {
+  background: rgba(7, 9, 13, 0.78);
+  border-bottom-color: var(--line-100);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-100);
+  flex-shrink: 0;
+}
+
+.nav-brand svg {
+  color: var(--accent);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+.nav-brand:hover svg {
+  transform: rotate(90deg);
+}
+
+.nav-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.nav-wordmark span {
+  color: var(--text-300);
+  margin-left: 0.28em;
+  font-weight: 400;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 1.6vw, 1.5rem);
+  margin-inline: auto;
+}
+
+.nav-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.4rem 0.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--text-300);
+  transition: color var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.nav-link-index {
+  font-size: 0.6rem;
+  opacity: 0.55;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: right var(--dur-med) var(--ease-out);
+}
+
+.nav-links a:hover {
+  color: var(--text-100);
+}
+
+.nav-links a.is-active {
+  color: var(--text-100);
+}
+.nav-links a.is-active::after {
+  right: 0;
+}
+.nav-links a.is-active .nav-link-index {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.nav-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--text-300);
+  white-space: nowrap;
+}
+
+.nav-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent-glow);
+  animation: pulse 2.6s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent-glow);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(200, 255, 82, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 255, 82, 0);
+  }
+}
+
+.nav-resume {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding-inline: 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--ink-000);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+.nav-resume:hover {
+  background: #d9ff7d;
+  box-shadow: 0 0 22px var(--accent-glow);
+}
+
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-100);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-100);
+}
+
+.nav-progress {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-warm), var(--accent));
+  transform-origin: left center;
+  transform: scaleX(0);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+@media (max-width: 1080px) {
+  .nav-links,
+  .nav-status {
+    display: none;
+  }
+  .nav-toggle {
+    display: grid;
+  }
+  .nav-links {
+    margin-inline: 0;
+  }
+  .nav-actions {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 460px) {
+  .nav-resume {
+    display: none;
+  }
+  .nav-wordmark span {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   Mobile drawer
+   ------------------------------------------------------------ */
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  visibility: hidden;
+  transition: visibility var(--dur-med);
+}
+.drawer.is-open {
+  visibility: visible;
+}
+
+.drawer-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 6, 10, 0.86);
+  backdrop-filter: blur(20px);
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+.drawer.is-open .drawer-scrim {
+  opacity: 1;
+}
+
+.drawer-panel {
+  position: absolute;
+  inset: var(--nav-h) 0 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 6vw, 3rem) clamp(1.25rem, 6vw, 3rem) clamp(2rem, 8vh, 3.5rem);
+}
+
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: clamp(0.7rem, 2.2vh, 1.15rem) 0;
+  border-bottom: 1px solid var(--line-100);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out),
+    color var(--dur-fast);
+}
+.drawer.is-open .drawer-nav a {
+  opacity: 1;
+  transform: none;
+}
+
+.drawer-index {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-400);
+}
+
+.drawer-label {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 8vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: var(--text-200);
+  transition: color var(--dur-fast);
+}
+
+.drawer-nav a.is-active .drawer-label,
+.drawer-nav a:hover .drawer-label {
+  color: var(--text-100);
+}
+.drawer-nav a.is-active .drawer-index {
+  color: var(--accent);
+}
+
+.drawer-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-top: 2rem;
+}
+
+.drawer-mail {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  word-break: break-all;
+}
+
+.drawer-foot .nav-resume {
+  display: inline-flex;
+}
+
+/* ------------------------------------------------------------
+   Index rail — the vertical spine down the left edge.
+   ------------------------------------------------------------ */
+
+.rail {
+  position: fixed;
+  left: clamp(1rem, 2.2vw, 2rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-rail);
+  display: none;
+  padding-left: 1rem;
+}
+
+@media (min-width: 1180px) {
+  .rail {
+    display: block;
+  }
+}
+
+.rail-line {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--line-200) 12%, var(--line-200) 88%, transparent);
+}
+
+.rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.rail-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 246, 241, 0.3);
+  transition: color var(--dur-med) var(--ease-out);
+  white-space: nowrap;
+}
+
+.rail-num {
+  position: relative;
+}
+
+/* The tick that slides out to mark the active section. */
+.rail-num::before {
+  content: '';
+  position: absolute;
+  left: -1rem;
+  top: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: translateY(-50%);
+  transition: width var(--dur-med) var(--ease-out);
+}
+
+.rail-label {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--dur-med) var(--ease-out),
+    transform var(--dur-med) var(--ease-out);
+}
+
+.rail-list li.is-active a {
+  color: var(--accent);
+}
+.rail-list li.is-active .rail-num::before {
+  width: 0.7rem;
+}
+.rail-list li.is-active .rail-label {
+  opacity: 1;
+  transform: none;
+}
+
+.rail-list a:hover {
+  color: var(--text-200);
+}
+
+.rail-line,
+.rail-num::before {
+  transition: background var(--dur-slow) var(--ease-out);
+}
+
+.rail[data-surface='light'] .rail-line {
+  background: linear-gradient(180deg, transparent, var(--line-dark) 12%, var(--line-dark) 88%, transparent);
+}
+.rail[data-surface='light'] .rail-list a {
+  color: var(--ink-text-300);
+}
+.rail[data-surface='light'] .rail-list li.is-active a {
+  color: var(--accent-ink);
+}
+.rail[data-surface='light'] .rail-num::before {
+  background: var(--accent-ink);
+}
+.rail[data-surface='light'] .rail-list a:hover {
+  color: var(--ink-text-200);
+}
+.rail-list a:hover .rail-label {
+  opacity: 0.7;
+  transform: none;
+}
+
+/* ------------------------------------------------------------
+   Seams — the transitions between sections.
+   ------------------------------------------------------------ */
+
+.seam-marquee {
+  position: relative;
+  z-index: var(--z-seam);
+  overflow: hidden;
+  padding-block: 1.05rem;
+  border-block: 1px solid var(--line-100);
+  background: var(--ink-200);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.seam-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+
+.seam-marquee:hover .seam-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    /* The strip is the keyword list duplicated once, so shifting by
+       half its width loops seamlessly. */
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.seam-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.6rem;
+  padding-right: 2.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-300);
+  white-space: nowrap;
+}
+
+.seam-word b {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.seam-tone {
+  height: clamp(70px, 9vh, 130px);
+}
+
+.seam-tone-light {
+  background: linear-gradient(180deg, var(--ink-100), var(--paper-100));
+}
+
+.seam-tone-dark {
+  background: linear-gradient(180deg, var(--paper-100), var(--ink-100));
+}
+
+.seam-bridge {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding: 0 var(--gut);
+}
+
+@media (min-width: 1180px) {
+  .seam-bridge {
+    padding-left: calc(var(--gut) + var(--rail));
+  }
+}
+
+.seam-bridge p {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-400);
+  white-space: nowrap;
+}
+
+.seam-bridge-rule {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--line-100), transparent);
+}
