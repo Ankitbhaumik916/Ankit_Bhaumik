@@ -1,8 +1,8 @@
-import { profile } from '@/data/content';
+import { profile, mailHref } from '@/data/content';
 import { Kicker } from './Primitives';
 
 const links = [
-  { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, external: false },
+  { label: 'Email', value: profile.email, href: mailHref, external: true },
   { label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}`, external: false },
   { label: 'GitHub', value: profile.githubHandle, href: profile.github, external: true },
   { label: 'LinkedIn', value: profile.linkedinHandle, href: profile.linkedin, external: true },
@@ -16,7 +16,14 @@ export default function Contact() {
           <Kicker index="06">Contact</Kicker>
         </div>
 
-        <a className="contact-headline" href={`mailto:${profile.email}`} data-reveal data-reveal-delay="70">
+        <a
+          className="contact-headline"
+          href={mailHref}
+          target="_blank"
+          rel="noreferrer noopener"
+          data-reveal
+          data-reveal-delay="70"
+        >
           <span>Let’s build something</span>
           <em>that explains itself.</em>
           <svg className="contact-arrow" viewBox="0 0 24 24" aria-hidden="true">

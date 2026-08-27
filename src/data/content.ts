@@ -23,6 +23,13 @@ export const profile = {
     'B.Tech AI student at SRM, research intern at Jadavpur University’s CMATER Lab, and Fractional CTO at a DPIIT-recognised forensic-tech startup. My work sits where deep learning, reinforcement learning, and explainability meet real clinical and legal decisions.',
 } as const;
 
+/* Every "email me" link on the page points at Gmail's compose window
+   rather than a mailto:, which silently does nothing for visitors with
+   no desktop mail client configured. Opens the Gmail app on mobile. */
+export const mailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+  profile.email,
+)}`;
+
 /* Numbers pulled straight from the research and the record. Used by the
    hero ticker and again on the research board, so they live here once. */
 export const metrics = [

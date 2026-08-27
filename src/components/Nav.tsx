@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { profile, sections } from '@/data/content';
+import { profile, sections, mailHref } from '@/data/content';
 
 const navItems = sections.filter((s) => s.nav);
 
@@ -93,7 +93,7 @@ export default function Nav({ active, progress, scrolled }: { active: string; pr
             ))}
           </nav>
           <div className="drawer-foot">
-            <a className="drawer-mail" href={`mailto:${profile.email}`}>
+            <a className="drawer-mail" href={mailHref} target="_blank" rel="noreferrer noopener">
               {profile.email}
             </a>
             <a className="nav-resume" href={profile.resume} download>
