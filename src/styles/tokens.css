@@ -81,8 +81,7 @@
   --z-menu: 50;
   --z-nav:  60;   /* above the drawer, so its close button stays live */
 
-  /* Colour grade applied to background video. The research paper card
-     is deliberately exempt and keeps its native look. */
+  /* Colour grade applied to every background video on the page. */
   --video-grade: brightness(1.16) saturate(1.38) contrast(1.03);
 
   --radius-sm: 8px;
