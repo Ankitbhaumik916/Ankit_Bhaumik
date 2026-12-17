@@ -35,3 +35,7 @@ pnpm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Raw source footage (encoded copies live in public/media/)
+/*.mp4
+/*.mov

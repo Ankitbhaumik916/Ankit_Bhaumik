@@ -7,7 +7,9 @@ import Research from '@/components/Research';
 import Work from '@/components/Work';
 import Capabilities from '@/components/Capabilities';
 import Contact from '@/components/Contact';
-import { MarqueeSeam, ToneSeam, BridgeSeam } from '@/components/Seam';
+import { KeywordSeam, GradientSeam, BridgeSeam } from '@/components/Seam';
+import Loader from '@/components/Loader';
+import PaletteSwitcher from '@/components/PaletteSwitcher';
 import { useReveal } from '@/hooks/useReveal';
 import { useScrollSpy } from '@/hooks/useScrollSpy';
 import { sections } from '@/data/content';
@@ -20,6 +22,8 @@ export default function App() {
 
   return (
     <div className="page">
+      <Loader />
+      <PaletteSwitcher />
       <Nav active={active} progress={progress} scrolled={scrolled} />
       <IndexRail active={active} surface={active === 'work' ? 'light' : 'dark'} />
 
@@ -27,10 +31,10 @@ export default function App() {
         <Hero />
 
         {/* Every boundary below is an explicit hand-off rather than a cut:
-            a keyword ribbon, a one-line bridge, or a tonal dissolve where
-            the page crosses between the dark spine and the light work
-            section. */}
-        <MarqueeSeam />
+            a scroll-linked keyword band, a one-line bridge, or a scroll-driven
+            gradient reveal where the page crosses between the dark spine
+            and the light work section. */}
+        <KeywordSeam direction="left" />
 
         <Profile />
         <BridgeSeam note="Where the work actually happens" />
@@ -40,12 +44,20 @@ export default function App() {
 
         <Research />
 
-        <ToneSeam to="light" />
+        <GradientSeam
+          to="light"
+          before={['From the lab', 'to the real world.']}
+          after={['Selected work', 'built and shipped.']}
+        />
         <Work />
-        <ToneSeam to="dark" />
+        <GradientSeam
+          to="dark"
+          before={['Behind every build,', 'a toolkit.']}
+          after={['The toolkit', 'that ships it.']}
+        />
 
         <Capabilities />
-        <MarqueeSeam />
+        <KeywordSeam direction="right" />
 
         <Contact />
       </main>

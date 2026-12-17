@@ -16,17 +16,28 @@
   --paper-200: #E5E6DD;
   --paper-300: #D6D8CC;
 
-  /* --- Signal --- */
+  /* --- Signal ---
+     Every accent is derived from these few values, so a palette
+     (styles/palettes.css) only has to override them. */
   --accent:        #C8FF52;
+  --accent-rgb:    200, 255, 82;
   --accent-warm:   #A8E03A;
-  --accent-glow:   rgba(200, 255, 82, 0.45);
-  --accent-wash:   rgba(200, 255, 82, 0.10);
-  --accent-hair:   rgba(200, 255, 82, 0.28);
-  /* Lime is unreadable as text on the paper surface; the light section
-     uses this darkened version for anything type-sized. */
-  --accent-ink:    #445C12;
-  --accent-ink-wash: rgba(68, 92, 18, 0.09);
-  --accent-ink-hair: rgba(68, 92, 18, 0.26);
+  /* Second voice for two-tone palettes: serif italic headlines and the
+     reveal edge. Defaults to the main accent. */
+  --accent-2:      var(--accent);
+  /* Third voice for tri-tone palettes: status dots, index numbers,
+     metric units and other small details. Defaults to the main accent. */
+  --accent-3:      var(--accent);
+  --accent-3-glow: var(--accent-glow);
+  --accent-glow:   rgba(var(--accent-rgb), 0.45);
+  --accent-wash:   rgba(var(--accent-rgb), 0.10);
+  --accent-hair:   rgba(var(--accent-rgb), 0.28);
+  /* The accent is unreadable as text on the paper surface; the light
+     section uses this darkened version for anything type-sized. */
+  --accent-ink:     #445C12;
+  --accent-ink-rgb: 68, 92, 18;
+  --accent-ink-wash: rgba(var(--accent-ink-rgb), 0.09);
+  --accent-ink-hair: rgba(var(--accent-ink-rgb), 0.26);
 
   /* --- Type on dark --- */
   --text-100: #F5F6F1;                    /* primary */

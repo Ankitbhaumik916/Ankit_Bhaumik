@@ -28,7 +28,9 @@
       rel="stylesheet"
     />
 
-    <!-- The hero video is the largest paint; warm the CDN connection early. -->
+    <!-- The hero poster is the first large paint; fetch it straight away. -->
+    <link rel="preload" as="image" href="/media/hero-poster.jpg" fetchpriority="high" />
+    <!-- The section videos still stream from the CDN. -->
     <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin />
   </head>
   <body>

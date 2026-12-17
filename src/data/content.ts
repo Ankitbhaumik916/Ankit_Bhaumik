@@ -209,8 +209,8 @@ export const projects: Project[] = [
     tone: 'dark',
   },
   {
-    id: 'foray',
-    title: 'Foray',
+    id: 'crowdcast',
+    title: 'CrowdCast',
     eyebrow: 'Market Intelligence',
     year: '2026',
     description:
@@ -234,17 +234,17 @@ export const projects: Project[] = [
     tone: 'light',
   },
   {
-    id: 'signet',
-    title: 'Signet',
+    id: 'glyph',
+    title: 'Glyph',
     eyebrow: 'ForensiLabs / Signature Auth',
     year: '2026',
     description:
-      'Forensic signature verification pairing a hybrid Siamese neural network with a 9-point forensic examination: best-pair matching, 4-orientation robustness, ruled-line removal, and a generated PDF report.',
-    detail: 'SWGDOC 9-level verdict in under two seconds',
-    tech: ['Siamese CNN', 'Python', 'CEDAR', 'Forensic XAI'],
+      'Is this signature really theirs? A Siamese CNN compares a known-genuine signature with a questioned one and returns a yes, a no, or an honest not sure, alongside the cleaned-up image it actually judged.',
+    detail: 'EER 0.17 · same hand, different hand, or not sure',
+    tech: ['Siamese CNN', 'Contrastive loss', 'CEDAR · BHSig260', 'Python'],
     video: `${CDN}/hf_20260324_151826_c7218672-6e92-402c-9e45-f1e0f454bdc4.mp4`,
     tone: 'dark',
-    href: 'https://signet-rose.vercel.app/',
+    href: 'https://glyph-lac-alpha.vercel.app/',
   },
   {
     id: 'cloudkitchen',

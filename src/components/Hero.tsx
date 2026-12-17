@@ -1,8 +1,15 @@
 import { profile, metrics } from '@/data/content';
 import { Chamfer } from './Primitives';
 
-const HERO_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260813_092641_de52eb87-daf2-41db-92cb-7a56eae012a5.mp4';
+/* Sunset footage, encoded from a 1080p master (14 MB): VP9 for most
+   browsers (~4.8 MB), H.264 for Safari (~6.2 MB), and a 720p cut for
+   phones (~2.1 MB). The poster paints instantly while the video streams. */
+const HERO = {
+  poster: '/media/hero-poster.jpg',
+  webm: '/media/hero-1080.webm',
+  mp4: '/media/hero-1080.mp4',
+  mobile: '/media/hero-720.mp4',
+};
 
 /**
  * The page's only full-bleed video moment. The other two videos that used
@@ -14,14 +21,18 @@ export default function Hero() {
     <section className="hero" id="top">
       <video
         className="hero-video"
-        src={HERO_VIDEO}
+        poster={HERO.poster}
         autoPlay
         loop
         muted
         playsInline
         preload="auto"
         aria-hidden="true"
-      />
+      >
+        <source src={HERO.mobile} type="video/mp4" media="(max-width: 760px)" />
+        <source src={HERO.webm} type="video/webm" />
+        <source src={HERO.mp4} type="video/mp4" />
+      </video>
       <div className="hero-veil" aria-hidden="true" />
       <div className="hero-grid-overlay" aria-hidden="true" />
 
