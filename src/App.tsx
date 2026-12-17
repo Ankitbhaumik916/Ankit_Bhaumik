@@ -9,7 +9,6 @@ import Capabilities from '@/components/Capabilities';
 import Contact from '@/components/Contact';
 import { KeywordSeam, GradientSeam, BridgeSeam } from '@/components/Seam';
 import Loader from '@/components/Loader';
-import PaletteSwitcher from '@/components/PaletteSwitcher';
 import { useReveal } from '@/hooks/useReveal';
 import { useScrollSpy } from '@/hooks/useScrollSpy';
 import { sections } from '@/data/content';
@@ -23,7 +22,6 @@ export default function App() {
   return (
     <div className="page">
       <Loader />
-      <PaletteSwitcher />
       <Nav active={active} progress={progress} scrolled={scrolled} />
       <IndexRail active={active} surface={active === 'work' ? 'light' : 'dark'} />
 

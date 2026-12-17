@@ -958,7 +958,7 @@
   border-bottom-color: var(--line-dark);
 }
 .section-work .section-title em {
-  color: var(--accent-ink);
+  color: var(--accent-2-ink);
 }
 .section-work .kicker {
   color: var(--accent-ink);

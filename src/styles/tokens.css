@@ -17,18 +17,18 @@
   --paper-300: #D6D8CC;
 
   /* --- Signal ---
-     Every accent is derived from these few values, so a palette
-     (styles/palettes.css) only has to override them. */
+     Tri-tone "Signal" palette: lime leads, crimson speaks in the serif
+     italics, ice marks the small details. Every other accent value
+     (glows, washes, hairlines) derives from these. */
   --accent:        #C8FF52;
   --accent-rgb:    200, 255, 82;
   --accent-warm:   #A8E03A;
-  /* Second voice for two-tone palettes: serif italic headlines and the
-     reveal edge. Defaults to the main accent. */
-  --accent-2:      var(--accent);
-  /* Third voice for tri-tone palettes: status dots, index numbers,
-     metric units and other small details. Defaults to the main accent. */
-  --accent-3:      var(--accent);
-  --accent-3-glow: var(--accent-glow);
+  /* Crimson: serif italic headlines and the reveal edge. */
+  --accent-2:      #FF5A5F;
+  --accent-2-ink:  #A31A24;  /* crimson for italics on the paper surface */
+  /* Ice: status dots, index numbers, metric units, keyword dots. */
+  --accent-3:      #9AD8FF;
+  --accent-3-glow: rgba(154, 216, 255, 0.45);
   --accent-glow:   rgba(var(--accent-rgb), 0.45);
   --accent-wash:   rgba(var(--accent-rgb), 0.10);
   --accent-hair:   rgba(var(--accent-rgb), 0.28);

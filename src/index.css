@@ -1,7 +1,6 @@
 /* Entry stylesheet. Order matters: tokens first, then the reset and
    shared primitives, then the persistent chrome, then the sections. */
 @import './styles/tokens.css';
-@import './styles/palettes.css';
 @import './styles/base.css';
 @import './styles/chrome.css';
 @import './styles/sections.css';

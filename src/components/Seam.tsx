@@ -112,8 +112,7 @@ export function BridgeSeam({ note }: { note: string }) {
 }
 
 /* The reveal paints in WebGL, which needs concrete colours rather than
-   CSS variables, so the accent is read from the live tokens (and re-read
-   whenever the palette changes). */
+   CSS variables, so the accents are read from the live tokens. */
 const INK = '#07090D';
 const INK_RAISED = '#11151E';
 const PAPER = '#F1F1EA';
@@ -143,13 +142,7 @@ function readAccents() {
 }
 
 function useAccents() {
-  const [accents, setAccents] = useState(readAccents);
-  useEffect(() => {
-    const root = document.documentElement;
-    const observer = new MutationObserver(() => setAccents(readAccents()));
-    observer.observe(root, { attributes: true, attributeFilter: ['data-palette'] });
-    return () => observer.disconnect();
-  }, []);
+  const [accents] = useState(readAccents);
   return accents;
 }
 
