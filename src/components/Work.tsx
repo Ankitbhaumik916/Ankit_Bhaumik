@@ -14,7 +14,8 @@ function ProjectCard({
 }: {
   project: Project;
   index: number;
-  /** Keep the description expanded (the card at the front of the spiral). */
+  /** In the spiral: description always expanded, and the spiral decides
+      when the footage plays. */
   open?: boolean;
 }) {
   const [playing, setPlaying] = useState(false);
@@ -39,7 +40,8 @@ function ProjectCard({
       <video
         className="work-card-video"
         src={project.video}
-        autoPlay
+        poster={project.poster}
+        autoPlay={!open}
         loop
         muted
         playsInline
@@ -87,6 +89,10 @@ function ProjectCard({
   );
 }
 
+const renderSpiralCard = (project: Project, i: number) => (
+  <ProjectCard project={project} index={i} open />
+);
+
 export default function Work() {
   const spiral = useMediaQuery(SPIRAL_QUERY);
   const liveCount = projects.filter((p) => p.href).length;
@@ -120,9 +126,7 @@ export default function Work() {
       {spiral && (
         <ProjectSpiral
           projects={projects}
-          renderCard={(project, i, active) => (
-            <ProjectCard project={project} index={i} open={active} />
-          )}
+          renderCard={renderSpiralCard}
         />
       )}
     </section>

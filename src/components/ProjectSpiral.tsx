@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Project } from '@/data/content';
 
 /** Degrees around the axis between one card and the next. */
 const TURN = 64;
 /** Screens of scrolling spent on each card. */
 const SCREENS_PER_CARD = 0.7;
-/** How quickly the helix catches up with the scroll (0–1 per 60fps frame). */
-const FOLLOW = 0.14;
+/** Seconds the helix takes to settle on the scroll position. */
+const SETTLE = 0.13;
+/** How much cards linger at the front (0 = constant speed, 1 = full stop). */
+const LINGER = 0.45;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
@@ -14,7 +16,8 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 function dwell(s: number) {
   const base = Math.floor(s);
   const f = s - base;
-  return base + f * f * f * (f * (f * 6 - 15) + 10);
+  const eased = f * f * f * (f * (f * 6 - 15) + 10);
+  return base + f + (eased - f) * LINGER;
 }
 
 /**
@@ -28,12 +31,14 @@ export default function ProjectSpiral({
   renderCard,
 }: {
   projects: Project[];
-  renderCard: (project: Project, index: number, active: boolean) => ReactNode;
+  renderCard: (project: Project, index: number) => ReactNode;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const count = projects.length;
+  // Stable elements: the front card changing never re-renders the cards.
+  const cards = useMemo(() => projects.map(renderCard), [projects, renderCard]);
 
   const scrollToCard = (index: number) => {
     const track = trackRef.current;
@@ -51,24 +56,34 @@ export default function ProjectSpiral({
     const items = Array.from(stage.querySelectorAll<HTMLElement>('.spiral-item'));
     const videos = items.map((el) => el.querySelector('video'));
     const ghosts = Array.from(stage.querySelectorAll<HTMLElement>('.spiral-ghost'));
+    const fogs = items.map((el) => el.querySelector<HTMLElement>('.spiral-fog'));
+    // Phones have room for one card and few video decoders.
+    const playRange = window.matchMedia('(max-width: 900px)').matches ? 0.75 : 1.4;
     const bar = stage.querySelector<HTMLElement>('.spiral-bar-fill');
 
     let raf = 0;
     let last = 0;
+    let speed = 0; // cards per second
+    let size = 0;
+    let height = 0;
+    let range = 0;
     let visible = false;
     let shown = -1;
     let front = 0;
 
+    const measure = () => {
+      size = items[0].offsetWidth;
+      height = items[0].offsetHeight;
+      range = track.offsetHeight - stage.offsetHeight;
+    };
+
     const target = () => {
-      const range = track.offsetHeight - stage.offsetHeight;
       const p = range > 0 ? clamp(-track.getBoundingClientRect().top / range, 0, 1) : 0;
       return p * (count - 1);
     };
 
     const draw = () => {
       const s = dwell(shown);
-      const size = items[0].offsetWidth;
-      const height = items[0].offsetHeight;
       const radius = size * 1.15;
       const step = height * 0.46;
 
@@ -86,22 +101,26 @@ export default function ProjectSpiral({
         // pass over each other instead of slicing through.
         el.style.zIndex = String(100 - Math.round(away * 10));
         el.style.visibility = away > 2.8 ? 'hidden' : 'visible';
-        el.style.setProperty('--fog', String(clamp((away - 0.15) * 0.42, 0, 0.88)));
-        el.style.setProperty('--shift', `${clamp(d, -2, 2) * -5}%`);
+        const fog = fogs[i];
+        if (fog) fog.style.opacity = String(clamp((away - 0.15) * 0.42, 0, 0.88));
 
-        // Only decode footage that is near the front.
+        // Only decode footage near the front, and only start it once the
+        // helix slows: waking a decoder mid-turn drops frames.
         const video = videos[i];
         if (video) {
-          const play = visible && away < 1.4;
-          if (play && video.paused) video.play().catch(() => {});
-          else if (!play && !video.paused) video.pause();
+          video.style.transform = `translate3d(0, ${clamp(d, -2, 2) * -5}%, 0)`;
+          const near = visible && away < playRange;
+          if (near && video.paused && Math.abs(speed) < 0.35) video.play().catch(() => {});
+          else if (!near && !video.paused) video.pause();
         }
       });
 
       ghosts.forEach((el, i) => {
         const d = i - s;
         el.style.transform = `translate3d(${-50 - d * 38}%, ${-50 + d * 30}%, 0)`;
-        el.style.opacity = String(clamp(1 - Math.abs(d) * 1.5, 0, 1));
+        const alpha = clamp(1 - Math.abs(d) * 1.5, 0, 1);
+        el.style.opacity = String(alpha);
+        el.style.visibility = alpha ? 'visible' : 'hidden';
       });
       if (bar) bar.style.transform = `scaleX(${(shown + 1) / count})`;
 
@@ -115,10 +134,20 @@ export default function ProjectSpiral({
     const tick = (now: number) => {
       raf = 0;
       const goal = target();
-      const frames = last ? Math.min(4, (now - last) / 16.67) : 1;
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
-      const diff = goal - shown;
-      shown = Math.abs(diff) < 0.001 ? goal : shown + diff * (1 - (1 - FOLLOW) ** frames);
+      // Critically damped spring: speed is continuous, so wheel notches and
+      // changes of direction ease through instead of jerking.
+      const k = 2 / SETTLE;
+      const decay = Math.exp(-k * dt);
+      const offset = shown - goal;
+      const push = (speed + k * offset) * dt;
+      speed = (speed - k * push) * decay;
+      shown = goal + (offset + push) * decay;
+      if (Math.abs(shown - goal) < 0.0005 && Math.abs(speed) < 0.005) {
+        shown = goal;
+        speed = 0;
+      }
       draw();
       if (shown !== goal && visible) raf = requestAnimationFrame(tick);
       else last = 0;
@@ -133,8 +162,13 @@ export default function ProjectSpiral({
       else videos.forEach((v) => v?.pause());
     });
     io.observe(track);
-    const ro = new ResizeObserver(() => draw());
+    const ro = new ResizeObserver(() => {
+      measure();
+      draw();
+      kick();
+    });
 
+    measure();
     shown = target();
     draw();
     ro.observe(stage);
@@ -179,7 +213,7 @@ export default function ProjectSpiral({
                 if (i !== active && e.target.matches(':focus-visible')) scrollToCard(i);
               }}
             >
-              {renderCard(project, i, i === active)}
+              {cards[i]}
               <div className="spiral-fog" aria-hidden="true" />
             </div>
           ))}

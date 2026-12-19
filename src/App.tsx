@@ -15,50 +15,55 @@ import { sections } from '@/data/content';
 
 const ids = sections.map((s) => s.id);
 
+/* Hoisted so that nav updates while scrolling never re-render the sections. */
+const content = (
+  <main>
+    <Hero />
+
+    {/* Every boundary below is an explicit hand-off rather than a cut:
+        a scroll-linked keyword band, a one-line bridge, or a scroll-driven
+        gradient reveal where the page crosses between the dark spine
+        and the light work section. */}
+    <KeywordSeam direction="left" />
+
+    <Profile />
+    <BridgeSeam note="Where the work actually happens" />
+
+    <Experience />
+    <BridgeSeam note="The research that came out of it" />
+
+    <Research />
+
+    <GradientSeam
+      to="light"
+      before={['From the lab', 'to the real world.']}
+      after={['Selected work', 'built and shipped.']}
+    />
+    <Work />
+    <GradientSeam
+      to="dark"
+      before={['Behind every build,', 'a toolkit.']}
+      after={['The toolkit', 'that ships it.']}
+    />
+
+    <Capabilities />
+    <KeywordSeam direction="right" />
+
+    <Contact />
+  </main>
+);
+
 export default function App() {
-  const { active, progress, scrolled } = useScrollSpy(ids);
+  const { active, progressRef, scrolled } = useScrollSpy(ids);
   useReveal();
 
   return (
     <div className="page">
       <Loader />
-      <Nav active={active} progress={progress} scrolled={scrolled} />
+      <Nav active={active} progressRef={progressRef} scrolled={scrolled} />
       <IndexRail active={active} surface={active === 'work' ? 'light' : 'dark'} />
 
-      <main>
-        <Hero />
-
-        {/* Every boundary below is an explicit hand-off rather than a cut:
-            a scroll-linked keyword band, a one-line bridge, or a scroll-driven
-            gradient reveal where the page crosses between the dark spine
-            and the light work section. */}
-        <KeywordSeam direction="left" />
-
-        <Profile />
-        <BridgeSeam note="Where the work actually happens" />
-
-        <Experience />
-        <BridgeSeam note="The research that came out of it" />
-
-        <Research />
-
-        <GradientSeam
-          to="light"
-          before={['From the lab', 'to the real world.']}
-          after={['Selected work', 'built and shipped.']}
-        />
-        <Work />
-        <GradientSeam
-          to="dark"
-          before={['Behind every build,', 'a toolkit.']}
-          after={['The toolkit', 'that ships it.']}
-        />
-
-        <Capabilities />
-        <KeywordSeam direction="right" />
-
-        <Contact />
-      </main>
+      {content}
     </div>
   );
 }

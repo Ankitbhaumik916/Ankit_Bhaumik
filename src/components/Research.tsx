@@ -3,7 +3,7 @@ import { SectionHeading, Meter, Chamfer } from './Primitives';
 
 /* The Terranova hero video, likewise demoted to a framed accent. */
 const PAPER_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260816_125506_3a597378-ec85-4ebd-bd22-03b45508ac62.mp4';
+  '/media/paper.mp4';
 
 export default function Research() {
   return (
@@ -23,6 +23,7 @@ export default function Research() {
             <video
               className="paper-card-video"
               src={PAPER_VIDEO}
+              poster="/media/paper.jpg"
               autoPlay
               loop
               muted

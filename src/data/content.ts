@@ -187,14 +187,16 @@ export type Project = {
   detail: string;
   tech: string[];
   video: string;
+  /** First frame, shown until the video plays. */
+  poster: string;
   tone: 'dark' | 'light';
   /* Public deployment. Cards with an href become links; the rest stay
      as plain articles. */
   href?: string;
 };
 
-const CDN = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P';
-
+/* Card footage is self-hosted: square 1080p crops of the originals, sized
+   for the cards (14 MB for all six, down from 104 MB). */
 export const projects: Project[] = [
   {
     id: 'ncf22',
@@ -205,7 +207,8 @@ export const projects: Project[] = [
       'Production-grade explainable diet recommendation: an NCF preference model, a PPO agent with protein-adequacy and diversity objectives, and SHAP/LIME attribution over NHANES health profiles.',
     detail: 'HR@10 0.624 · 114.7 kcal deviation · 7.7g sugar',
     tech: ['PyTorch', 'PPO', 'SHAP', 'FastAPI', 'React'],
-    video: `${CDN}/hf_20260407_080531_1fe9b14c-9396-4b78-9372-42f4ddbd74c7.mp4`,
+    video: '/media/work/ncf22.mp4',
+    poster: '/media/work/ncf22.jpg',
     tone: 'dark',
   },
   {
@@ -217,7 +220,8 @@ export const projects: Project[] = [
       'Full-stack market-entry intelligence that aggregates SerpAPI, NewsAPI, and Google Trends, runs LLM reasoning through Gemini, and returns a structured Go / Conditional Go / No-Go verdict.',
     detail: 'Market Demand Score for expansion decisions',
     tech: ['React 19', 'FastAPI', 'Supabase', 'Gemini'],
-    video: `${CDN}/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4`,
+    video: '/media/work/crowdcast.mp4',
+    poster: '/media/work/crowdcast.jpg',
     tone: 'dark',
     href: 'https://local-launch-frontend-folder.vercel.app/',
   },
@@ -230,7 +234,8 @@ export const projects: Project[] = [
       'Calorie monitoring that removes manual logging: computer vision for food recognition, automated e-bill reading, and SMS-based grocery tracking through a classification pipeline.',
     detail: '5,000+ grocery items classified',
     tech: ['OpenCV', 'YOLOv5', 'Android', 'Python'],
-    video: `${CDN}/hf_20260330_153826_e9005cf7-a1c7-4c7d-886f-fea22d644a9c.mp4`,
+    video: '/media/work/biolens.mp4',
+    poster: '/media/work/biolens.jpg',
     tone: 'light',
   },
   {
@@ -242,7 +247,8 @@ export const projects: Project[] = [
       'Is this signature really theirs? A Siamese CNN compares a known-genuine signature with a questioned one and returns a yes, a no, or an honest not sure, alongside the cleaned-up image it actually judged.',
     detail: 'EER 0.17 · same hand, different hand, or not sure',
     tech: ['Siamese CNN', 'Contrastive loss', 'CEDAR · BHSig260', 'Python'],
-    video: `${CDN}/hf_20260324_151826_c7218672-6e92-402c-9e45-f1e0f454bdc4.mp4`,
+    video: '/media/work/glyph.mp4',
+    poster: '/media/work/glyph.jpg',
     tone: 'dark',
     href: 'https://glyph-lac-alpha.vercel.app/',
   },
@@ -255,7 +261,8 @@ export const projects: Project[] = [
       'Real-time decision support for cloud kitchen operations: AI-generated insights, voice-enabled queries, automated summaries, and dashboards over orders, revenue, and customer performance.',
     detail: 'Voice queries · automated summaries',
     tech: ['Node.js', 'SQL', 'Analytics', 'LLM'],
-    video: `${CDN}/hf_20260328_083109_283f3553-e28f-428b-a723-d639c617eb2b.mp4`,
+    video: '/media/work/cloudkitchen.mp4',
+    poster: '/media/work/cloudkitchen.jpg',
     tone: 'light',
   },
   {
@@ -267,7 +274,8 @@ export const projects: Project[] = [
       'Case intelligence built to adapt: a no-code forensic case management platform where one configurable engine covers fire, burglary, and questioned-document work, with case tracking, evidence chain, and reporting.',
     detail: 'One engine · every case type',
     tech: ['No-code config', 'Case tracking', 'Evidence chain', 'Reporting'],
-    video: `${CDN}/hf_20260315_073750_51473149-4350-4920-ae24-c8214286f323.mp4`,
+    video: '/media/work/forensibus.mp4',
+    poster: '/media/work/forensibus.jpg',
     tone: 'dark',
     href: 'https://case-deben-na.vercel.app/',
   },

@@ -4,7 +4,7 @@ import { SectionHeading, TagRow, Chamfer } from './Primitives';
 /* The Vantage hero video, kept but demoted: it now plays inside a framed
    panel instead of taking a second full screen. */
 const PANEL_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_064556_051587f1-74a1-4336-8c05-4dde3594ed05.mp4';
+  '/media/profile.mp4';
 
 export default function Profile() {
   return (
@@ -23,6 +23,7 @@ export default function Profile() {
             <video
               className="profile-panel-video"
               src={PANEL_VIDEO}
+              poster="/media/profile.jpg"
               autoPlay
               loop
               muted

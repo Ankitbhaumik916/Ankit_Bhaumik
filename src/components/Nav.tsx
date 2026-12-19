@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
 import { Menu, X } from 'lucide-react';
 import { profile, sections, mailHref } from '@/data/content';
 
@@ -9,7 +9,15 @@ const navItems = sections.filter((s) => s.nav);
  * original sections each carried, and it knows which section is active so
  * the reader always has a fix on where they are.
  */
-export default function Nav({ active, progress, scrolled }: { active: string; progress: number; scrolled: boolean }) {
+export default function Nav({
+  active,
+  progressRef,
+  scrolled,
+}: {
+  active: string;
+  progressRef: RefObject<HTMLSpanElement>;
+  scrolled: boolean;
+}) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -72,7 +80,7 @@ export default function Nav({ active, progress, scrolled }: { active: string; pr
 
         {/* Reading progress — the hairline that runs under the nav for the
             whole page, tying every section to one continuous scroll. */}
-        <span className="nav-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+        <span className="nav-progress" ref={progressRef} style={{ transform: 'scaleX(0)' }} aria-hidden="true" />
       </header>
 
       <div className={`drawer ${open ? 'is-open' : ''}`} id="mobile-menu" aria-hidden={!open}>

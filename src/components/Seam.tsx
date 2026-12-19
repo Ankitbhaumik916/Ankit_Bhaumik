@@ -30,6 +30,17 @@ export function KeywordSeam({ direction = 'left' }: { direction?: 'left' | 'righ
     let raf = 0;
     let visible = false;
     let lit = -1;
+    let centers: number[] = [];
+
+    // Word positions within the track; only change with size or fonts.
+    const measure = () => {
+      const left = track.getBoundingClientRect().left;
+      centers = items.map((el) => {
+        const r = el.getBoundingClientRect();
+        return r.left - left + r.width / 2;
+      });
+      kick();
+    };
 
     const update = () => {
       raf = 0;
@@ -39,15 +50,16 @@ export function KeywordSeam({ direction = 'left' }: { direction?: 'left' | 'righ
       // 0 as the band enters at the bottom, 1 as it leaves at the top.
       const p = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
       const travel = vw * 0.45;
-      const x = direction === 'left' ? -p * travel : -(1 - p) * travel;
-      if (!reduced) track.style.transform = `translate3d(${x - vw * 0.15}px, 0, 0)`;
+      const x = reduced
+        ? 0
+        : (direction === 'left' ? -p * travel : -(1 - p) * travel) - vw * 0.15;
+      track.style.transform = `translate3d(${x}px, 0, 0)`;
 
       // Light the word closest to the centre of the screen.
       let best = -1;
       let bestDist = Infinity;
-      items.forEach((el, i) => {
-        const r = el.getBoundingClientRect();
-        const d = Math.abs(r.left + r.width / 2 - vw / 2);
+      centers.forEach((center, i) => {
+        const d = Math.abs(center + x - vw / 2);
         if (d < bestDist) {
           bestDist = d;
           best = i;
@@ -68,12 +80,16 @@ export function KeywordSeam({ direction = 'left' }: { direction?: 'left' | 'righ
       kick();
     });
     io.observe(band);
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
     window.addEventListener('scroll', kick, { passive: true });
     window.addEventListener('resize', kick);
+    measure();
     update();
 
     return () => {
       io.disconnect();
+      ro.disconnect();
       window.removeEventListener('scroll', kick);
       window.removeEventListener('resize', kick);
       if (raf) cancelAnimationFrame(raf);

@@ -1259,8 +1259,8 @@
 .spiral-item .work-card:hover .work-card-video {
   inset: -12% 0;
   height: 124%;
-  transform: translateY(var(--shift, 0%));
   transition: none;
+  will-change: transform;
 }
 
 /* Distant cards fade into the paper. */
@@ -1269,7 +1269,8 @@
   inset: 0;
   border-radius: var(--radius);
   background: var(--paper-100);
-  opacity: var(--fog, 0);
+  opacity: 0;
+  will-change: opacity;
   pointer-events: none;
 }
 
