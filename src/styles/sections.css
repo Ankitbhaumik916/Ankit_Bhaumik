@@ -1188,6 +1188,134 @@
   }
 }
 
+/* Scroll-driven project helix (ProjectSpiral). Transforms are set per
+   frame in JS; this only defines the stage and the static look. */
+.spiral {
+  --card: min(32vw, 60vh, 540px);
+  --card-h: var(--card);
+  position: relative;
+  /* Full-bleed: undo the section's side padding. */
+  margin-inline: calc(var(--gut) * -1);
+}
+
+.spiral-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  /* clip, not hidden: focusing a card must not scroll the stage. */
+  overflow: clip;
+}
+
+.spiral-ghosts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.spiral-ghost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 19vw, 21rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  color: rgba(12, 14, 13, 0.06);
+}
+
+.spiral-helix {
+  position: absolute;
+  inset: 0;
+  perspective: 1500px;
+  isolation: isolate;
+}
+
+.spiral-item {
+  position: absolute;
+  top: calc(50% + var(--nav-h) / 4);
+  left: 50%;
+  width: var(--card);
+  height: var(--card-h);
+  margin: calc(var(--card-h) / -2) 0 0 calc(var(--card) / -2);
+  cursor: pointer;
+  will-change: transform;
+}
+
+.spiral-item .work-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  box-shadow: 0 24px 60px rgba(12, 14, 13, 0.22);
+}
+.spiral-item .work-card.is-live:hover {
+  transform: none;
+}
+
+/* Footage is taller than its card and drifts against the scroll. */
+.spiral-item .work-card-video,
+.spiral-item .work-card:hover .work-card-video {
+  inset: -12% 0;
+  height: 124%;
+  transform: translateY(var(--shift, 0%));
+  transition: none;
+}
+
+/* Distant cards fade into the paper. */
+.spiral-fog {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: var(--paper-100);
+  opacity: var(--fog, 0);
+  pointer-events: none;
+}
+
+.spiral-bar {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.2rem, 3.5vh, 2.2rem);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transform: translateX(-50%);
+  padding: 0.45rem 0.9rem;
+  border-radius: 99px;
+  background: var(--paper-100);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-text-200);
+}
+
+.spiral-bar-track {
+  width: 120px;
+  height: 2px;
+  background: var(--line-dark);
+}
+
+.spiral-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent-2-ink);
+  transform-origin: left;
+}
+
+@media (min-width: 1180px) {
+  .spiral {
+    margin-left: calc((var(--gut) + var(--rail)) * -1);
+  }
+}
+
+@media (max-width: 900px) {
+  .spiral {
+    --card: min(78vw, 46vh);
+    --card-h: calc(var(--card) * 1.25);
+  }
+}
+
 /* ------------------------------------------------------------
    05 · Capabilities
    ------------------------------------------------------------ */

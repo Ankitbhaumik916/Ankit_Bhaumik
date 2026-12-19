@@ -1,8 +1,22 @@
 import { useState } from 'react';
 import { projects, type Project } from '@/data/content';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { SectionHeading } from './Primitives';
+import ProjectSpiral from './ProjectSpiral';
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+/** The spiral needs motion and some height; otherwise the cards are a grid. */
+const SPIRAL_QUERY = '(prefers-reduced-motion: no-preference) and (min-height: 520px)';
+
+function ProjectCard({
+  project,
+  index,
+  open = false,
+}: {
+  project: Project;
+  index: number;
+  /** Keep the description expanded (the card at the front of the spiral). */
+  open?: boolean;
+}) {
   const [playing, setPlaying] = useState(false);
 
   // Cards with a live deployment become real links; the rest stay as
@@ -16,8 +30,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <Tag
       className={`work-card work-card-${project.tone} ${isLink ? 'is-live' : ''}`}
-      data-reveal
-      data-reveal-delay={(index % 3) * 90}
       onMouseEnter={() => setPlaying(true)}
       onMouseLeave={() => setPlaying(false)}
       onFocus={() => setPlaying(true)}
@@ -62,7 +74,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
         <div className="work-card-bottom">
           <h3 className="work-card-title">{project.title}</h3>
-          <p className={`work-card-desc ${playing ? 'is-open' : ''}`}>{project.description}</p>
+          <p className={`work-card-desc ${playing || open ? 'is-open' : ''}`}>{project.description}</p>
           <p className="work-card-detail">{project.detail}</p>
           <ul className="work-card-tech">
             {project.tech.map((t) => (
@@ -76,6 +88,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export default function Work() {
+  const spiral = useMediaQuery(SPIRAL_QUERY);
   const liveCount = projects.filter((p) => p.href).length;
 
   return (
@@ -95,12 +108,23 @@ export default function Work() {
           }
         />
 
-        <div className="work-grid">
-          {projects.map((project, i) => (
-            <ProjectCard project={project} index={i} key={project.id} />
-          ))}
-        </div>
+        {!spiral && (
+          <div className="work-grid">
+            {projects.map((project, i) => (
+              <ProjectCard project={project} index={i} key={project.id} />
+            ))}
+          </div>
+        )}
       </div>
+
+      {spiral && (
+        <ProjectSpiral
+          projects={projects}
+          renderCard={(project, i, active) => (
+            <ProjectCard project={project} index={i} open={active} />
+          )}
+        />
+      )}
     </section>
   );
 }
